@@ -9,7 +9,7 @@
 
 ## Activity
 
-<img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=Pradyuman-aviator&bg_color=0d1117&color=06b6d4&line=06b6d4&point=06b6d4&area=true&area_color=06b6d4&hide_border=true" />
+<img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=pradyuman-aviator&bg_color=0d1117&color=06b6d4&line=06b6d4&point=06b6d4&area=true&area_color=06b6d4&hide_border=true" />
 
 <br/>
 
