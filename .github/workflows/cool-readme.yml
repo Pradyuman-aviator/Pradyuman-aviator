@@ -1,0 +1,56 @@
+# README cards, see https://github.com/pedrocatalao/github-cool-readme
+name: Update README cards
+
+on:
+  schedule:
+    - cron: '39 */6 * * *'   # every 6 hours
+  workflow_dispatch:
+  # Also right away when the settings change, so a new look shows without waiting for the schedule.
+  push:
+    branches: [main]
+    paths:
+      - cool-readme.yml
+      - .github/workflows/cool-readme.yml
+
+permissions:
+  contents: write
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      # Pinned to the commit that was reviewed (the v1 tag on 2026-12-08), so a later change to the
+      # action can't run with this token until it's checked and the pin moved.
+      - uses: pedrocatalao/github-cool-readme@07d475f7e02b7307af88f25becde3a38eb94315b
+        with:
+          token: ${{ secrets.CARDS_TOKEN }}
+          output: ${{ runner.temp }}/cards
+      # The contribution snake, in the same cyan, published with the cards. v3.5.0, pinned; it runs a
+      # Docker image pinned by digest and only needs the workflow's own token.
+      - uses: Platane/snk@d8f6715049803e982ee5ff501b6b9b7d5deeb09b
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake-dark.svg?palette=github-dark&color_snake=#06b6d4&color_dots=#161b22,#0e4a55,#0a6f80,#0891b2,#22d3ee
+            dist/snake-light.svg?color_snake=#0891b2&color_dots=#ebedf0,#a5f3fc,#67e8f9,#22d3ee,#0891b2
+      - name: Add the snake to the cards
+        run: cp dist/snake-*.svg "$RUNNER_TEMP/cards/"
+      # The cards live on their own branch, as a single commit replaced on each change, so they
+      # don't add to the history of the main branch.
+      - name: Publish the cards on the cards branch
+        run: |
+          if ! ls "$RUNNER_TEMP"/cards/*.svg >/dev/null 2>&1; then echo "No cards: they're off"; exit 0; fi
+          git fetch --quiet --depth 1 origin cards:refs/remotes/origin/cards 2>/dev/null || true # not there on the first run
+          git switch --quiet --orphan cards
+          cp "$RUNNER_TEMP"/cards/*.svg .
+          git add -- *.svg
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --quiet -m 'Update README cards'
+          if git rev-parse --quiet --verify origin/cards >/dev/null && git diff --quiet origin/cards HEAD; then
+            echo "No changes"
+            exit 0
+          fi
+          git push --force origin cards

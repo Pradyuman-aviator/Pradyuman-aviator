@@ -1,0 +1,30 @@
+# Settings for the README cards: https://github.com/pedrocatalao/github-cool-readme#settings
+user: Pradyuman-aviator
+
+# The cards, in README order, two per row.
+show: [about, contributions, summary, streaks, languages, weekly]
+
+# Public work only, so the token can stay read-only.
+count:
+  private: false
+  orgs: false
+
+look:
+  style: floating        # round LEDs, pinball-display style; also: classic, dotmatrix, oled
+  color: cyan            # the same cyan as the typing header
+  background: 0d1117     # the same dark as the activity graph
+
+cards:
+  contributions:
+    title: Notable contributions
+    count: 6
+    open: true           # open pull requests show too, not only merged ones
+  about:
+    # Draft only: rewrite these in your own words. *Words* like these show in the accent colour.
+    headline: Hi, I'm *Pradyuman*
+    lines:
+      - AI, *oncology* and competitive programming.
+      - Contributing to *cBioPortal*, the open-source portal for cancer genomics.
+    facts:
+      Open source: cBioPortal
+      Into: Kaggle, research
