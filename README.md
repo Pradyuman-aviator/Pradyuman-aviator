@@ -41,12 +41,6 @@
 </p>
 <!-- cool-readme:end -->
 
-<p align="center">
-  <a href="https://spotify-github-profile.kittinanx.com/api/view?uid=31gel5j3o2vm37y7jo2bl6d55p3q&redirect=true">
-    <img src="https://spotify-github-profile.kittinanx.com/api/view?uid=31gel5j3o2vm37y7jo2bl6d55p3q&cover_image=true&theme=natemoo-re&show_offline=false&background_color=0d1117&interchange=true&profanity=false&hide_remaster=false&bar_color=06b6d4&border_radius=8" width="400" alt="Spotify: now playing">
-  </a>
-</p>
-
 <br/>
 
 ## Activity
